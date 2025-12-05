@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataHub ВУЗов РК | Каталог университетов Казахстана</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --sky-blue: #AFCBFF;
+            --blue: #5EA0FF;
+            --deep-blue: #2B77E5;
+            --white: #FFFFFF;
+            --dark: #1A1A1A;
+            --light-gray: #F8F9FA;
+            --shadow: rgba(43, 119, 229, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-color: var(--light-gray);
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-blue);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 20px;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* Hero */
+        #hero {
+            text-align: center;
+            padding: 6rem 20px;
+            background: linear-gradient(135deg, var(--sky-blue), var(--deep-blue));
+            color: var(--white);
+            border-radius: 0 0 15px 15px;
+            margin-bottom: 2rem;
+        }
+
+        #hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            margin-top: 1rem;
+            font-size: 1.25rem;
+        }
+
+        /* University Cards */
+        #universities-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .university-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--blue);
+            transition: box-shadow 0.3s;
+        }
+
+        .university-card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .university-card h3 {
+            font-size: 1.5rem;
+            color: var(--deep-blue);
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: var(--sky-blue);
+            color: var(--dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        /* Chat Section */
+        #chat-section {
+            padding-top: 5rem;
+            background-color: var(--white);
+            border-top: 1px solid #e0e0e0;
+            border-radius: 15px 15px 0 0;
+            margin-top: 3rem;
+        }
+
+        .chat-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            background-color: var(--light-gray);
+        }
+
+        #chat-output {
+            flex-grow: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background-color: var(--white);
+            border-bottom: 1px solid #eee;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Error message style */
+        .error-message {
+            background-color: #fdd; 
+            border: 1px solid #f00;
+            color: #d32f2f;
+            font-weight: 500;
+        }
+
+        .user-message {
+            background-color: var(--sky-blue);
+            color: var(--dark);
+            margin-left: auto;
+            text-align: right;
+            border-bottom-right-radius: 2px;
+        }
+
+        .ai-message {
+            background-color: var(--deep-blue);
+            color: var(--white);
+            margin-right: auto;
+            text-align: left;
+            border-bottom-left-radius: 2px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            padding: 1rem;
+            background-color: var(--light-gray);
+            border-top: 1px solid #ddd;
+        }
+
+        #user-input {
+            flex-grow: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ccc;
+            border-radius: 25px;
+            margin-right: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        #user-input:focus {
+            outline: none;
+            border-color: var(--deep-blue);
+            box-shadow: 0 0 0 3px rgba(43, 119, 229, 0.2);
+        }
+
+        #send-button {
+            background-color: var(--deep-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        #send-button:hover {
+            background-color: #1f5cb8;
+        }
+        #send-button:active {
+            transform: scale(0.98);
+        }
+        #send-button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .loading-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            margin: 0 2px;
+            background-color: var(--white); /* White dots for blue bubble */
+            border-radius: 50%;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        .loading-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounce {
+            to {
+                opacity: 0.5;
+                transform: translateY(-5px);
+            }
+        }
+        /* Responsiveness */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem 20px;
+            }
+            .nav-links {
+                margin-top: 1rem;
+            }
+            .nav-links a {
+                margin: 0 0.5rem;
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            .chat-container {
+                height: 500px;
+            }
+            .chat-input-area {
+                flex-direction: column;
+            }
+            #user-input {
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+            #send-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">DataHub ВУЗов РК</a>
+            <div class="nav-links" id="navLinks">
+                <a href="#universities">ВУЗы</a>
+                <a href="#comparison">Сравнение</a>
+                <a href="#chat-section">AI Помощник</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <h1>Каталог Университетов Казахстана</h1>
+            <p>Ваш путеводитель по ведущим высшим учебным заведениям Алматы. Сравнивайте, выбирайте и задавайте вопросы AI.</p>
+        </section>
+
+        <!-- Features Section (Placeholder) -->
+        <section id="features">
+            <h2>Наши преимущества</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 mx-auto text-deep-blue"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                    <h3>Актуальные данные</h3>
+                    <p>Только проверенная информация о программах и требованиях.</p>
+                </div>
+                <div class="feature-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 mx-auto text-deep-blue"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+                    <h3>Сравнение</h3>
+                    <p>Удобный инструмент для оценки нескольких ВУЗов одновременно.</p>
+                </div>
+                <div class="feature-card">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 mx-auto text-deep-blue"><path d="M14.5 10c-.83 2.12-1.5 3.5-1.5 5 0 2.2 1.8 4 4 4 .83 0 1.5-.37 2-1"></path><path d="M16 17l2 2 4-4"></path><path d="M13.5 16h-11"></path><path d="M3.5 10h11"></path><path d="M1.5 4h11"></path></svg>
+                    <h3>AI Помощник</h3>
+                    <p>Задайте любой вопрос о выборе университета и получите ответ.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Universities List Section -->
+        <section id="universities">
+            <h2>ВУЗы Алматы</h2>
+            <div id="universities-list">
+                <!-- University Cards will be inserted here by JS -->
+            </div>
+        </section>
+
+        <!-- Comparison Section (Placeholder) -->
+        <section id="comparison">
+            <h2>Сравнение Университетов</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Выберите университеты из списка выше, чтобы увидеть их детальное сравнение здесь.</p>
+            <div id="comparison-output" style="background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <p style="text-align: center; color: #777;">Пока не выбрано ни одного университета для сравнения.</p>
+            </div>
+        </section>
+
+        <!-- NEW: AI Chat Section -->
+        <section id="chat-section">
+            <h2>Спроси AI про Университеты</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Задайте вопрос об университетах Казахстана (КазНУ, KIMEP, AUES и др.), их специальностях, стоимости или требованиях.</p>
+            <div class="chat-container">
+                <div id="chat-output">
+                    <div class="message ai-message show">
+                        Здравствуйте! Я ваш AI-помощник по выбору ВУЗов в Алматы. Спросите меня о любом университете из списка (например, КазНУ, KIMEP, AUES), о стоимости или условиях поступления.
+                    </div>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="user-input" placeholder="Напишите свой вопрос здесь..." onkeydown="if(event.key === 'Enter') document.getElementById('send-button').click()">
+                    <button id="send-button" onclick="sendMessage()">
+                        Отправить
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 1.5rem 20px; background: var(--dark); color: var(--light-gray);">
+        &copy; 2024 DataHub ВУЗов РК
+    </footer>
+
+    <script>
+        // --- 1. UNIVERSITY DATA (JSON) ---
+        // Данные об университетах, переданные в качестве контекста для AI-помощника.
+        const universityData = [
+            {
+                "id": 1,
+                "name": "Al-Farabi Kazakh National University",
+                "short_name": "KazNU",
+                "city": "Almaty",
+                "type": "National / Public",
+                "year_established": 1934,
+                "students_count": 20000,
+                "faculties": ["Гуманитарные", "Естественные науки", "Информационные системы", "Инженерия", "Социальные науки"],
+                "tuition": {
+                    "min_per_year_tenge": 500000,
+                    "max_per_year_tenge": 1700000,
+                    "notes": "В зависимости от специальности; гуманитарные – ближе к нижнему порогу, юриспруденция и IT – к верхнему"
+                },
+                "admission_requirements": {
+                    "for_local": "ЕНТ + профильные предметы + конкурc",
+                    "for_international": "сертификат о полном среднем образовании, знание русского или казахского (иногда английский), дополнительные вступительные испытания"
+                },
+                "strengths": [
+                    "Широкий спектр специальностей",
+                    "Старейший классический университет Казахстана",
+                    "Научные возможности, богатая академическая традиция"
+                ],
+                "notes": "Один из крупнейших вузов Казахстана, с сильной академической базой и большим количеством факультетов."
+            },
+            {
+                "id": 2,
+                "name": "Университет Туран",
+                "short_name": "Turan University",
+                "city": "Almaty",
+                "type": "Private / Non-state",
+                "year_established": 1992,
+                "students_count": 5000,
+                "faculties": ["Гуманитарные и правовые", "Экономика и бизнес", "Факультет кино и телевидения / медиа"],
+                "tuition": {
+                    "per_year_tenge": 1284000,
+                    "notes": "Обычно эта ставка для большинства программ (бакалавриат, русск./казахск. отделение). Английское отделение может быть дороже."
+                },
+                "admission_requirements": {
+                    "for_local": "Заявление + аттестат + вступительные тесты (русский/математика/иноз. язык — по программе)",
+                    "for_international": "Аттестат, копии переведённых документов, язык обучения — русский/казахский/английский (по программе)"
+                },
+                "strengths": [
+                    "Широкий выбор гуманитарных и социальных направлений",
+                    "Небольшой кампус, более комфортная атмосфера, меньше студентов",
+                    "Более гибкие требования, чем в крупных гос-вузах"
+                ],
+                "notes": "Частный университет, простой и понятный по структуре, подходит для прикладных и гуманитарных направлений."
+            },
+            {
+                "id": 3,
+                "name": "Алматинский университет энергетики и связи",
+                "short_name": "AUES",
+                "city": "Almaty",
+                "type": "Public / Государственный технический",
+                "students_count": 5000,
+                "faculties": ["Коммуникационная и космическая инженерия", "Энергетика и зеленые технологии", "Автоматизация и ИТ", "Естественные и гуманитарные науки", "Менеджмент"],
+                "tuition": {
+                    "from_per_year_tenge": 750000,
+                    "notes": "Начальная стоимость; зависит от направления (энергетика, ИТ, автоматизация и др.)"
+                },
+                "admission_requirements": {
+                    "for_local": "ЕНТ + профильные предметы + конкурc (математика, физика/информатика)",
+                    "for_international": "Сертификат о среднем образовании, возможно — дополнительные тесты"
+                },
+                "strengths": [
+                    "Инженерные и технические специальности",
+                    "Узкая специализация — удобно для ИТ, энергетики, телекомов",
+                    "Более доступная стоимость обучения среди технических вузов"
+                ],
+                "notes": "Хороший выбор для тех, кто хочет учиться по техническим специальностям (энергетика, связь, ИТ)."
+            },
+            {
+                "id": 4,
+                "name": "Нархоз университет",
+                "short_name": "Narxoz",
+                "city": "Almaty",
+                "type": "Public / Государственный / Экономика и бизнес",
+                "faculties": ["Бизнес, финансы, экономика", "Право", "Менеджмент", "Маркетинг"],
+                "tuition": {
+                    "approx_per_year_tenge": 1300000,
+                    "notes": "В зависимости от курса и нагрузки, диапазон ~1.3–1.86 млн тг/год"
+                },
+                "admission_requirements": {
+                    "for_local": "ЕНТ + профильные предметы (математика, общественные науки/экономика)",
+                    "for_international": "Аттестат, мотивационное письмо, возможное тестирование"
+                },
+                "strengths": [
+                    "Сильные бизнес/экономические программы",
+                    "Хорошая репутация для направлений «бизнес/финансы/управление»",
+                    "После окончания — востребованность на рынке труда"
+                ],
+                "notes": "Подходит для тех, кто хочет строить карьеру в бизнесе, финансах, управлении."
+            },
+            {
+                "id": 5,
+                "name": "Алматy Management University",
+                "short_name": "AlmaU",
+                "city": "Almaty",
+                "type": "Private / Частный бизнес-университет",
+                "faculties": ["Бизнес и управление", "Маркетинг и коммуникации", "Гуманитарные науки"],
+                "tuition": {
+                    "from_per_year_tenge": 900000,
+                    "notes": "Минимальная стартовая цена; зависит от направления и курса"
+                },
+                "admission_requirements": {
+                    "for_local": "Заявление + аттестат + мотивационное эссе, возможно тест",
+                    "for_international": "Аттестат + знание языка + интервью"
+                },
+                "strengths": [
+                    "Бизнес-ориентированное образование",
+                    "Небольшие группы, гибкие программы",
+                    "Хорошо подходит для практической подготовки к рынку труда"
+                ],
+                "notes": "Для тех, кто хочет специализироваться на менеджменте, бизнесе, маркетинге и коммуникациях."
+            },
+            {
+                "id": 6,
+                "name": "Kazakh Abai National Pedagogical University",
+                "short_name": "Abai KAZNPU",
+                "city": "Almaty",
+                "type": "Public / Педагогический",
+                "year_established": 1928,
+                "faculties": ["Педагогика и образование", "Языки и гуманитарные науки", "Социальные науки"],
+                "tuition": {
+                    "approx_per_year_tenge": 800000,
+                    "notes": "Средняя стоимость для педагогических специальностей"
+                },
+                "admission_requirements": {
+                    "for_local": "ЕНТ + профильные предметы (язык, обществознание/психология)",
+                    "for_international": "Аттестат + знание русского или казахского"
+                },
+                "strengths": [
+                    "Специализация на педагогике и гуманитарных науках",
+                    "Традиции подготовки преподавателей",
+                    "Подходит для тех, кто хочет работать в образовании"
+                ],
+                "notes": "Хороший выбор, если планируешь карьеру в школе, детсадах или образовании."
+            },
+            {
+                "id": 7,
+                "name": "Международный IT университет (IITU)",
+                "short_name": "IITU",
+                "city": "Almaty",
+                "type": "Private / Частный IT-университет",
+                "faculties": ["Информационные технологии", "Компьютерные науки", "Программная инженерия", "Дизайн и мультимедиа"],
+                "tuition": {
+                    "approx_per_year_tenge": 1500000,
+                    "notes": "Ориентировочная — зависит от направлений и нагрузки"
+                },
+                "admission_requirements": {
+                    "for_local": "Заявление + аттестат + тест по математике/логике + портфолио (на некоторые направления)",
+                    "for_international": "Аттестат + знание языка + тест/интервью"
+                },
+                "strengths": [
+                    "Современные IT-специальности",
+                    "Подходит для направления программирования, дизайна, ИТ",
+                    "Большой спрос на выпускников на рынке"
+                ],
+                "notes": "Для тех, кто хочет получить практические навыки в IT, программировании, веб-разработке, цифровом дизайне."
+            },
+            {
+                "id": 8,
+                "name": "Казахстанско-Британский технический университет",
+                "short_name": "KBTU",
+                "city": "Almaty",
+                "type": "Technical / Технический университет",
+                "faculties": ["Инженерия", "Информационные технологии", "Бизнес и управление", "Экономика", "Финансы"],
+                "tuition": {
+                    "per_credit_tenge": 35000,
+                    "notes": "Стоимость одного кредита; итоговая сумма зависит от количества кредитов в семестре"
+                },
+                "admission_requirements": {
+                    "for_local": "ЕНТ + профильные предметы + тест/интервью",
+                    "for_international": "Аттестат + знание языка + вступительные экзамены"
+                },
+                "strengths": [
+                    "Технические и экономические направления",
+                    "Комбинация IT/тех + бизнес/экономика — удобно для междисциплинарных целей",
+                    "Техникум + университетские программы"
+                ],
+                "notes": "Подходит для студентов, которые хотят сочетать техничеcкое и экономическое образование."
+            },
+            {
+                "id": 9,
+                "name": "Satbayev University (Казахский национальный технический университет)",
+                "short_name": "Satbayev",
+                "city": "Almaty",
+                "type": "Public / Технический",
+                "faculties": ["Горное дело и геология", "Инженерия", "Информационные технологии", "Металлургия", "Экология"],
+                "tuition": {
+                    "min_per_year_tenge": 905000,
+                    "max_per_year_tenge": 1300000,
+                    "notes": "В зависимости от специальности и нагрузки"
+                },
+                "admission_requirements": {
+                    "for_local": "ЕНТ + профильные предметы (математика, физика, география/химия)",
+                    "for_international": "Аттестат + знание русского/казахского + возможны тесты"
+                },
+                "strengths": [
+                    "Сильные технические и инженерные программы",
+                    "Репутация технического вуза с историей",
+                    "Хорошая база для инженерии, геологии, IT"
+                ],
+                "notes": "Для тех, кто хочет получить серьёзное техническое образование."
+            },
+            {
+                "id": 10,
+                "name": "KIMEP University",
+                "short_name": "KIMEP",
+                "city": "Almaty",
+                "type": "Private / Международный бизнес / Экономика",
+                "faculties": ["Бизнес-администрирование", "Экономика", "Международные отношения", "Финансы", "Управление"],
+                "tuition": {
+                    "approx_per_year_tenge": 4300000,
+                    "notes": "Зависит от количества кредитов; итоговая сумма ~4.3–5.3 млн тг/год"
+                },
+                "admission_requirements": {
+                    "for_local": "Аттестат + мотивационное эссе + тест/интервью + знание английского",
+                    "for_international": "Аттестат + IELTS/TOEFL + мотивационное эссе + интервью"
+                },
+                "strengths": [
+                    "Международные стандарты, обучение на английском",
+                    "Бизнес, экономика, финансы, международные отношения",
+                    "Высокая конкурентоспособность, международные связи"
+                ],
+                "notes": "Один из самых международных вузов Алматы; подходит тем, кто хочет учиться по западным стандартам и работать на международном уровне."
+            }
+        ];
+
+
+        // --- 2. UNIVERSITIES RENDERING LOGIC (Retained from original, simplified) ---
+        let selectedUniversities = new Set();
+
+        function renderUniversities() {
+            const listContainer = document.getElementById('universities-list');
+            if (!listContainer) return;
+            listContainer.innerHTML = '';
+
+            universityData.forEach(uni => {
+                const card = document.createElement('div');
+                card.className = 'university-card feature-card';
+                card.innerHTML = `
+                    <h3>${uni.name} (${uni.short_name})</h3>
+                    <p style="margin-bottom: 0.5rem; color: #555;">${uni.city} | ${uni.type}</p>
+                    <div style="font-size: 0.9rem;">
+                        <strong>Год осн.:</strong> ${uni.year_established || 'Н/Д'} |
+                        <strong>Студентов:</strong> ${uni.students_count ? new Intl.NumberFormat('ru-RU').format(uni.students_count) : 'Н/Д'}
+                    </div>
+                    <p style="margin-top: 1rem; font-style: italic;">${uni.notes}</p>
+                    <button data-uni-id="${uni.id}" onclick="toggleComparison(${uni.id}, this)" style="margin-top: 1rem; background-color: var(--blue); color: var(--white); border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">
+                        ${selectedUniversities.has(uni.id) ? 'Убрать из сравнения' : 'Сравнить'}
+                    </button>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        function toggleComparison(id, button) {
+            if (selectedUniversities.has(id)) {
+                selectedUniversities.delete(id);
+                button.textContent = 'Сравнить';
+                button.style.backgroundColor = 'var(--blue)';
+            } else {
+                if (selectedUniversities.size < 3) { // Limit comparison to 3
+                    selectedUniversities.add(id);
+                    button.textContent = 'Убрать из сравнения';
+                    button.style.backgroundColor = '#d32f2f'; // Red color for removal
+                } else {
+                    // Use a custom message box instead of alert()
+                    const message = 'Вы можете сравнивать не более 3 университетов одновременно.';
+                    const tempMessage = document.createElement('div');
+                    tempMessage.style.cssText = 'position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background-color: #f44336; color: white; padding: 15px; border-radius: 10px; z-index: 10000; box-shadow: 0 4px 10px rgba(0,0,0,0.2);';
+                    tempMessage.textContent = message;
+                    document.body.appendChild(tempMessage);
+                    setTimeout(() => tempMessage.remove(), 3000);
+                }
+            }
+            setupComparison();
+        }
+
+        function setupComparison() {
+            const comparisonOutput = document.getElementById('comparison-output');
+            const selectedList = Array.from(selectedUniversities).map(id => universityData.find(u => u.id === id)).filter(u => u);
+
+            if (selectedList.length === 0) {
+                comparisonOutput.innerHTML = '<p style="text-align: center; color: #777;">Пока не выбрано ни одного университета для сравнения.</p>';
+                return;
+            }
+
+            const headerRow = `
+                <div style="display: grid; grid-template-columns: 1fr repeat(${selectedList.length}, 1fr); gap: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--deep-blue); font-weight: 600;">
+                    <div>Параметр</div>
+                    ${selectedList.map(uni => `<div style="color: var(--deep-blue);">${uni.short_name}</div>`).join('')}
+                </div>
+            `;
+
+            const parameters = [
+                { title: 'Полное название', getter: u => u.name },
+                { title: 'Тип', getter: u => u.type },
+                { title: 'Год основания', getter: u => u.year_established },
+                { title: 'Факультеты', getter: u => u.faculties.join(', ') },
+                { title: 'Сильные стороны', getter: u => u.strengths.join('; ') },
+                { title: 'Стоимость (тенге/год)', getter: u => formatTuition(u.tuition) },
+                { title: 'Требования (местные)', getter: u => u.admission_requirements.for_local },
+            ];
+
+            const bodyRows = parameters.map(p => `
+                <div style="display: grid; grid-template-columns: 1fr repeat(${selectedList.length}, 1fr); gap: 1rem; padding: 0.75rem 0; border-bottom: 1px dashed #eee;">
+                    <div style="font-weight: 500;">${p.title}</div>
+                    ${selectedList.map(uni => `<div>${p.getter(uni) || 'Н/Д'}</div>`).join('')}
+                </div>
+            `).join('');
+
+            comparisonOutput.innerHTML = `
+                <div style="display: flex; flex-direction: column; overflow-x: auto;">
+                    <div style="min-width: 600px;">
+                        ${headerRow}
+                        ${bodyRows}
+                    </div>
+                </div>
+            `;
+        }
+        
+        function formatTuition(tuition) {
+            const format = (n) => new Intl.NumberFormat('ru-RU').format(n);
+            let result = '';
+            if (tuition.min_per_year_tenge && tuition.max_per_year_tenge) {
+                result = `${format(tuition.min_per_year_tenge)} – ${format(tuition.max_per_year_tenge)} тенге/год`;
+            } else if (tuition.approx_per_year_tenge) {
+                result = `${format(tuition.approx_per_year_tenge)} тенге/год (Примерно)`;
+            } else if (tuition.per_year_tenge) {
+                result = `${format(tuition.per_year_tenge)} тенге/год`;
+            } else if (tuition.from_per_year_tenge) {
+                result = `От ${format(tuition.from_per_year_tenge)} тенге/год`;
+            } else if (tuition.per_credit_tenge) {
+                 result = `${format(tuition.per_credit_tenge)} тенге за кредит`;
+            } else {
+                return 'Н/Д';
+            }
+            return `${result} (${tuition.notes})`;
+        }
+
+        function renderPrograms() { /* no op */ }
+        
+        
+        // --- 3. AI CHAT LOGIC ---
+
+        const chatOutput = document.getElementById('chat-output');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        // Utility to scroll to the bottom of the chat
+        function scrollToBottom() {
+            chatOutput.scrollTop = chatOutput.scrollHeight;
+        }
+
+        // Add a message to the chat display
+        function addMessage(text, sender, isError = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message ${isError ? 'error-message' : ''}`;
+            messageDiv.innerHTML = text.replace(/\n/g, '<br>'); // Preserve line breaks
+
+            chatOutput.appendChild(messageDiv);
+            scrollToBottom();
+
+            // Animate message entry
+            setTimeout(() => {
+                messageDiv.classList.add('show');
+            }, 10);
+        }
+
+        // Show a loading indicator
+        function showLoading() {
+            const loadingDiv = document.createElement('div');
+            loadingDiv.id = 'loading-indicator';
+            loadingDiv.className = 'message ai-message';
+            loadingDiv.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+            chatOutput.appendChild(loadingDiv);
+            scrollToBottom();
+            return loadingDiv;
+        }
+
+        // Main function to send user message and get AI response
+        async function sendMessage() {
+            const prompt = userInput.value.trim();
+            if (!prompt) return;
+
+            // 1. Display user message
+            addMessage(prompt, 'user');
+            userInput.value = ''; // Clear input
+            
+            // 2. Show loading indicator and disable input
+            const loadingIndicator = showLoading();
+            sendButton.disabled = true;
+            userInput.disabled = true;
+            
+            let responseText = "Извините, произошла ошибка при получении ответа от AI.";
+            
+            try {
+                // 3. Construct the System Instruction with the University Data
+                const universityContext = JSON.stringify(universityData, null, 2);
+                
+                const systemPrompt = `
+                    Ты - эксперт-консультант по высшему образованию в Казахстане на сайте DataHub ВУЗов РК
+                    Твоя задача — давать точные и полезные ответы на вопросы о ВУЗах Алматы, используя исключительно предоставленные ниже данные.
+                    Приветствуйся как будто ты пин из мультфильма смешарики
+                    
+                    Правила:
+                    1. Отвечай на русском языке, дружелюбно и информативно.
+                    2. Используй только данные из JSON-объекта ниже. Если информации нет в JSON (например, о специальности, которой нет в списке факультетов), вежливо сообщи, что данные ограничены.
+                    3. При ответе про стоимость, всегда указывай валюту (тенге/год) и примечания (notes) из данных, если они есть.
+                    4. Всегда ссылайся на название университета, о котором спрашивают (полное или краткое).
+                    
+                    ДАННЫЕ ОБ УНИВЕРСИТЕТАХ:
+                    ${universityContext}
+                `;
+
+                // 4. Call the Gemini API with exponential backoff
+                const apiKey = "AIzaSyAhGHelD3NjiPaxkL5HZQuSjL9QshEECdU"; // API Key must be an empty string for Canvas environment
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                
+                const MAX_RETRIES = 5;
+                let attempt = 0;
+                let success = false;
+
+                while (attempt < MAX_RETRIES && !success) {
+                    try {
+                        const payload = {
+                            contents: [{ parts: [{ text: prompt }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] },
+                        };
+
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            // Non-retryable API error (e.g., 400, 403) or transient server/rate limit error (429, 5xx)
+                            const errorBody = await response.json().catch(() => ({ error: { message: response.statusText } }));
+                            const errorMessage = `API error: ${response.status} - ${errorBody.error.message || 'Unknown API issue'}`;
+
+                            if (response.status === 429 || response.status >= 500) {
+                                // Retryable errors
+                                throw new Error('Retryable error: ' + errorMessage);
+                            } else {
+                                // Non-retryable errors (like 403 Forbidden)
+                                throw new Error('Non-retryable error: ' + errorMessage);
+                            }
+                        }
+
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            responseText = candidate.content.parts[0].text;
+                            success = true; // Mark as successful
+                        } else {
+                            // Valid response structure, but content is missing (e.g., safety block)
+                            responseText = "Извините, ответ AI был заблокирован или не сгенерирован. Попробуйте сформулировать вопрос иначе.";
+                            success = true; // Stop retries
+                        }
+
+                    } catch (error) {
+                        console.error(`Attempt ${attempt + 1} failed:`, error.message);
+                        if (error.message.startsWith('Retryable error')) {
+                            const delay = Math.pow(2, attempt) * 1000 + Math.random() * 500; // Exponential backoff + jitter
+                            attempt++;
+                            if (attempt < MAX_RETRIES) {
+                                await new Promise(resolve => setTimeout(resolve, delay));
+                            }
+                        } else {
+                            // Non-retryable error (including 403), update responseText and stop retries
+                            responseText = `Произошла ошибка связи: ${error.message}. Попробуйте позже.`;
+                            success = true; 
+                        }
+                    }
+                }
+                
+                if (!success) {
+                    responseText = "Не удалось получить ответ после нескольких попыток. Проверьте ваше подключение или попробуйте еще раз.";
+                }
+
+            } catch (error) {
+                // Catastrophic failure 
+                console.error('Catastrophic failure in sendMessage:', error);
+                responseText = "Критическая ошибка системы. Пожалуйста, перезагрузите страницу.";
+            } finally {
+                // 5. Remove loading indicator and display AI response
+                loadingIndicator.remove();
+                
+                // 6. Display final response
+                const isError = responseText.includes("ошибка") || responseText.includes("заблокирован") || responseText.includes("Не удалось");
+                addMessage(responseText, 'ai', isError);
+
+                // 7. Re-enable input
+                sendButton.disabled = false;
+                userInput.disabled = false;
+                userInput.focus();
+            }
+        }
+
+
+        // --- 4. INITIALIZATION ---
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderUniversities();
+            renderPrograms();
+            setupComparison();
+
+            // Intersection Observer for animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.feature-card, .university-card, .program-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s, transform 0.6s';
+                observer.observe(el);
+            });
+            
+            // Focus on input after initial load
+            if (userInput) userInput.focus();
+        });
+    </script>
+</body>
+</html>
